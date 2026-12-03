@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC · Калькулятор дополнительных продуктов</title>
+<meta name="description" content="Расчёт стоимости Автопилота и Автосообщений RealtyCalendar и подготовка коммерческого предложения.">
+<link rel="stylesheet" href="style.css?v=2"><script src="calculator.js?v=3" defer></script><script src="app.js?v=6" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo">RC</span><div><strong>RealtyCalendar</strong><span class="muted">Инструмент отдела продаж</span></div></div><span class="header-tag">Дополнительные продукты</span></header>
+<main>
+<div class="intro"><span class="eyebrow">КАЛЬКУЛЯТОР СТОИМОСТИ</span><h1>Больше автоматизации<br><span>Меньше рутины</span></h1><p>Рассчитайте Автопилот и Автосообщения<br class="desktop"> и подготовьте предложение для клиента</p></div>
+<div class="layout"><div class="controls">
+<details class="base-rates" id="baseRates">
+  <summary id="baseRatesToggle">ⓘ Тарифы RealtyCalendar</summary>
+  <div class="panel base-rates-panel">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица основных тарифов RealtyCalendar">
+      <table>
+        <caption>Стоимость в день за все объекты в аккаунте</caption>
+        <thead><tr><th scope="col">Объектов</th><th scope="col">Базовый</th><th scope="col">Стандартный</th><th scope="col">ВИП</th><th scope="col">Профи</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0–4</th><td>55 ₽</td><td>75 ₽</td><td>105 ₽</td><td>268 ₽</td></tr>
+          <tr><th scope="row">5–7</th><td>62 ₽</td><td>85 ₽</td><td>145 ₽</td><td>292 ₽</td></tr>
+          <tr><th scope="row">8–11</th><td>92 ₽</td><td>125 ₽</td><td>185 ₽</td><td>393 ₽</td></tr>
+          <tr><th scope="row">12–15</th><td>115 ₽</td><td>161 ₽</td><td>261 ₽</td><td>503 ₽</td></tr>
+          <tr><th scope="row">16–20</th><td>148 ₽</td><td>208 ₽</td><td>308 ₽</td><td>597 ₽</td></tr>
+          <tr><th scope="row">21–30</th><td>185 ₽</td><td>260 ₽</td><td>420 ₽</td><td>723 ₽</td></tr>
+          <tr><th scope="row">31–70</th><td>210 ₽</td><td>297 ₽</td><td>457 ₽</td><td>834 ₽</td></tr>
+          <tr><th scope="row">71+</th><td>210 ₽</td><td>297 ₽</td><td>457 ₽</td><td>834 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Основные тарифы RealtyCalendar указаны для справки и не входят в итог калькулятора</p>
+  </div>
+</details>
+<section class="panel"><h2>Количество объектов</h2><div class="number-row"><label for="objects">В аккаунте клиента</label><input id="objects" type="number" min="0" max="100000" step="1" value="4" inputmode="numeric"></div><div id="tiers" class="chips" aria-label="Диапазоны объектов"></div><p id="objectHint" class="hint"></p></section>
+<section class="panel"><div class="section-title"><h2>Выберите продукты</h2><button id="both" class="text-button" type="button">Выбрать оба</button></div>
+<label class="product"><input id="ap" type="checkbox" checked><span class="product-body"><span class="product-title"><span class="icon">✦</span><strong>Автопилот</strong></span><span class="product-desc">Страница брони для гостя, панель администратора и приложение для горничных</span><span class="rate" id="apRate"></span></span></label>
+<label class="product"><input id="msg" type="checkbox" checked><span class="product-body"><span class="product-title"><span class="icon">☏</span><strong>Автосообщения</strong><span class="badge" id="bundleBadge">−30% в пакете</span></span><span class="product-desc">Автоматические сообщения гостям в WhatsApp, Telegram и по электронной почте</span><span class="rate" id="msgRate"></span></span></label>
+<p class="hint">При выборе двух продуктов дневная ставка Автосообщений уменьшается на 30%</p></section>
+<section class="panel" aria-labelledby="ttlockTitle">
+  <div class="section-title"><h2 id="ttlockTitle">Умные замки TTLock</h2><span class="badge">Акция</span></div>
+  <label class="product"><input id="ttlock" type="checkbox"><span>Добавить TTLock в расчёт</span></label>
+  <p class="hint" id="integrationHint" hidden>Чтобы добавить интеграции, выберите Автопилот</p>
+  <p>Интеграция с TTLock для всех пользователей Автопилота — <strong>1 ₽ в день (30 ₽ за 30 дней)</strong></p>
+  <p class="hint">Замки TTLock оплачиваются отдельно напрямую поставщику</p>
+  <details class="tariffs">
+    <summary>Тарифы TTLock без Автопилота</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Объектов</th><th scope="col">Цена в день</th><th scope="col">Цена за 30 дней</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1–4</th><td>20 ₽</td><td>600 ₽</td></tr>
+          <tr><th scope="row">5–7</th><td>35 ₽</td><td>1 050 ₽</td></tr>
+          <tr><th scope="row">8–11</th><td>44 ₽</td><td>1 320 ₽</td></tr>
+          <tr><th scope="row">12–15</th><td>60 ₽</td><td>1 800 ₽</td></tr>
+          <tr><th scope="row">16–20</th><td>70 ₽</td><td>2 100 ₽</td></tr>
+          <tr><th scope="row">21–30</th><td>90 ₽</td><td>2 700 ₽</td></tr>
+          <tr><th scope="row">31+</th><td>120 ₽</td><td>3 600 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<section class="panel" aria-labelledby="okidokiTitle">
+  <div class="section-title"><h2 id="okidokiTitle">ОкиДоки</h2><span class="badge">Акция</span></div>
+  <label class="product"><input id="okidoki" type="checkbox"><span>Добавить ОкиДоки для нового клиента Автопилота</span></label>
+  <p>Интеграция с ОкиДоки для новых клиентов Автопилота — <strong>1 ₽ в день (30 ₽ за 30 дней)</strong></p>
+  <p class="hint">Услуги ОкиДоки оплачиваются отдельно напрямую поставщику</p>
+  <details class="tariffs">
+    <summary>Стандартные тарифы ОкиДоки за статус договоров</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Объектов</th><th scope="col">Цена в день</th><th scope="col">Цена за 30 дней</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1–4</th><td>24 ₽</td><td>720 ₽</td></tr>
+          <tr><th scope="row">5–7</th><td>50 ₽</td><td>1 500 ₽</td></tr>
+          <tr><th scope="row">8–11</th><td>50 ₽</td><td>1 500 ₽</td></tr>
+          <tr><th scope="row">12–15</th><td>77 ₽</td><td>2 310 ₽</td></tr>
+          <tr><th scope="row">16–20</th><td>77 ₽</td><td>2 310 ₽</td></tr>
+          <tr><th scope="row">21–30</th><td>131 ₽</td><td>3 930 ₽</td></tr>
+          <tr><th scope="row">31+</th><td>131 ₽</td><td>3 930 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<details class="panel tariffs">
+  <summary>Тарифы телефонии Sipuni</summary>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Тариф</th><th scope="col">В месяц при подписке на год</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Базовый</th><td>417 ₽</td></tr>
+        <tr><th scope="row">Расширенный</th><td>834 ₽</td></tr>
+        <tr><th scope="row">Профессиональный</th><td>1 250 ₽</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+<section class="panel"><h2>Способ оплаты</h2><div class="segmented" role="group" aria-label="Способ оплаты"><button type="button" data-mode="starting" aria-pressed="true">Стартовый платёж</button><button type="button" data-mode="full" aria-pressed="false">За весь период</button></div><p id="billingHint" class="hint"></p><div id="termSection" hidden><h3>Срок оплаты</h3><div class="term-buttons" role="group" aria-label="Срок оплаты"><button type="button" data-term="6">6 мес</button><button type="button" data-term="9">9 мес</button><button type="button" data-term="12">12 мес</button><button type="button" data-term="24">24 мес</button></div><p id="daysHint" class="hint"></p></div></section>
+<details class="panel tariffs"><summary>Тарифы и правила расчёта</summary><p>Ставки из <a href="https://realtycalendar-calculator.vercel.app/" target="_blank" rel="noopener">исходного калькулятора</a>, сверены 2 декабря 2026 г.</p><div class="table-scroll"><table><thead><tr><th>Объектов</th><th>Автопилот, ₽/день</th><th>Автосообщения, ₽/день</th></tr></thead><tbody id="ratesTable"></tbody></table></div><p class="hint">При подключении «Автопилота» и «Автосообщений» вместе сумма ежедневного списания за «Автосообщения» будет на 30% ниже тарифа в таблице</p></details>
+</div>
+<aside><section class="panel result"><div class="section-title"><h2>Ваш расчёт</h2><span class="badge neutral" id="resultObjects"></span></div><div id="error" class="error" role="alert" hidden></div><div id="resultContent"><p class="muted" id="resultMode"></p><div id="lineItems" class="line-items"></div><div class="total-box"><span id="totalLabel"></span><strong id="total"></strong><span id="totalNote"></span></div><div class="daily-box"><span>Списание с баланса</span><strong id="daily"></strong><span class="muted" id="monthly"></span></div><p class="hint" id="resultHint"></p></div></section>
+<section class="panel proposal"><h2>Коммерческое предложение</h2><div class="signature"><label for="manager">Имя менеджера<input id="manager" placeholder="Как к вам обращаться" maxlength="100" autocomplete="name"></label><label for="contact">Контакт<input id="contact" placeholder="Телефон или Telegram" maxlength="160"></label></div><div class="validity"><label for="validity">Действует, дней</label><input id="validity" type="number" min="1" max="90" value="3"></div><textarea id="proposal" aria-label="Текст коммерческого предложения" readonly rows="13"></textarea><div class="actions"><button type="button" class="primary" id="copy">Копировать КП</button><button type="button" id="print">Печать / PDF</button></div><button id="share" class="text-button share" type="button">Скопировать ссылку на расчёт</button><p class="hint">Имя и контакт сохраняются только в этом браузере. В ссылку на расчёт они не попадают.</p><p id="status" class="status" role="status" aria-live="polite"></p></section></aside></div>
+<footer>RealtyCalendar <span>Автопилот · Автосообщения</span></footer>
+</main><article id="printView" hidden>
+  <div class="print-brand"><span class="logo">RC</span><strong>RealtyCalendar</strong></div>
+  <h1>Дополнительные продукты RealtyCalendar</h1>
+  <p id="printObjects" class="print-muted"></p>
+  <h2 id="printMode"></h2>
+  <dl id="printPrices" class="print-prices"></dl>
+  <div class="print-total"><span>Итого к оплате</span><strong id="printTotal"></strong></div>
+  <p id="printDaily" class="print-daily"></p>
+  <div id="printNotes" class="print-notes"></div>
+  <div class="print-footer">
+    <strong id="printValidity"></strong>
+    <div id="printContacts"></div>
+  </div>
+</article>
+</body></html>
