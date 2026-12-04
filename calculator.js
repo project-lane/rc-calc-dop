@@ -27,7 +27,7 @@
       ? (p.ap||p.msg?5000:0)
       : Math.round((apPrice+msgPrice-discount+integrationCost*days)*100)/100;
     const daily=productDaily+integrationCost;
-    const monthly=Math.round(productDaily*30.5*100)/100+integrationCost*30;
+    const monthly=Math.round(daily*30);
     return {tier,days,apDaily,msgDaily,apPrice,msgPrice,discount,daily,total,bundle,monthly,selectedIntegrations};
   }
   const api={terms,tiers,integrations,integrationDaily,calculate};
