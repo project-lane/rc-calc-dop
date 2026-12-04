@@ -36,7 +36,7 @@ function proposal(r){
     :money(calc.integrationDaily)+' / день';
   for(const {name} of r.selectedIntegrations)prices.push(['Интеграция с '+name,integrationAmount]);
   const savings=state.mode==='full'&&r.bundle?`Экономия за пакет: ${money(r.discount)}`:'';
-  const daily=`Списание с баланса: ${money(r.daily)}/день (≈ ${money(r.monthly)}/мес).`;
+  const daily=`Списание с баланса: ${money(r.daily)}/день (${money(r.monthly)} за 30 дней).`;
   const notes=[state.mode==='starting'
     ?'Стартовый платёж не является оплатой за весь период. Ежедневные списания оплачиваются с баланса отдельно.'
     :'Сумма за период рассчитана по ежедневным ставкам; стартовый платёж сверху не добавляется.',
@@ -91,7 +91,7 @@ function render(){
   [...$('tiers').children].forEach((button,index)=>button.setAttribute('aria-pressed',String(calc.tiers[index]===r.tier)));
   $('objectHint').textContent=state.objects>70&&state.msg?'Условия Автосообщений для 71+ объектов уточните у менеджера':'Стоимость за все объекты в аккаунте';
   $('apRate').textContent=money(r.tier.ap)+' / день';
-  $('msgRate').textContent=money(r.tier.msg*(r.bundle?.7:1))+' / день'+(r.bundle?' · вместо '+money(r.tier.msg):'');
+  $('msgRate').textContent=money((r.bundle?r.msgChargedDaily:r.tier.msg))+' / день'+(r.bundle?' · вместо '+money(r.tier.msg):'');
   $('bundleBadge').hidden=!r.bundle;
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));
   document.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.term)===state.term)));
@@ -113,7 +113,7 @@ function render(){
   }
   $('totalLabel').textContent=state.mode==='starting'?'Стартовый платёж':'Итого за период';$('total').textContent=money(r.total);
   $('totalNote').textContent=state.mode==='starting'?'Ежедневные списания оплачиваются отдельно':`За ${r.days} дней работы выбранных продуктов`;
-  $('daily').textContent=money(r.daily)+' / день';$('monthly').textContent='≈ '+money(r.monthly)+' / мес';
+  $('daily').textContent=money(r.daily)+' / день';$('monthly').textContent=money(r.monthly)+' за 30 дней';
   $('resultHint').textContent=state.ap||state.msg?'Без стоимости основного тарифа RealtyCalendar':'Выберите хотя бы один продукт, чтобы подготовить предложение';
   if(!state.ap&&!state.msg){disableProposal();return}
   currentProposal=proposal(r);$('proposal').value=currentProposal;
