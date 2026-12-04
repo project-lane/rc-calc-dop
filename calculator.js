@@ -18,17 +18,18 @@
     if(!Object.hasOwn(terms,p.term)||!['starting','full'].includes(p.mode)) throw Error('Проверьте срок и способ оплаты.');
     const tier=tiers.find(t=>p.objects<=t.max), days=terms[p.term], bundle=p.ap&&p.msg;
     const apDaily=p.ap?tier.ap:0, msgDaily=p.msg?tier.msg:0;
+    const msgChargedDaily=bundle?Math.round(msgDaily*0.7):msgDaily;
     const apPrice=apDaily*days, msgPrice=msgDaily*days;
-    const discount=Math.round(msgPrice*(bundle?.3:0)*100)/100;
+    const discount=(msgDaily-msgChargedDaily)*days;
     const selectedIntegrations=integrations.filter(({key})=>p.ap&&p[key]);
     const integrationCost=selectedIntegrations.length*integrationDaily;
-    const productDaily=Math.round((apDaily+msgDaily*(bundle?.7:1))*100)/100;
+    const productDaily=apDaily+msgChargedDaily;
     const total=p.mode==='starting'
       ? (p.ap||p.msg?5000:0)
       : Math.round((apPrice+msgPrice-discount+integrationCost*days)*100)/100;
     const daily=productDaily+integrationCost;
-    const monthly=Math.round(daily*30);
-    return {tier,days,apDaily,msgDaily,apPrice,msgPrice,discount,daily,total,bundle,monthly,selectedIntegrations};
+    const monthly=daily*30;
+    return {tier,days,apDaily,msgDaily,msgChargedDaily,apPrice,msgPrice,discount,daily,total,bundle,monthly,selectedIntegrations};
   }
   const api={terms,tiers,integrations,integrationDaily,calculate};
   if(typeof module!=='undefined') module.exports=api; else root.AddonsCalculator=api;
