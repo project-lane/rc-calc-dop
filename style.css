@@ -81,3 +81,6 @@
     break-inside: avoid;
   }
 }
+
+.bundle-promo-toolbar { display: inline-flex; width: fit-content; margin-bottom: 12px; }
+.bundle-promo-toolbar button { flex: 0 0 36px; min-height: 36px; padding: 4px; }
