@@ -1,10 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id), calc=AddonsCalculator;
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
-const state={objects:4,ap:true,msg:true,bundlePromo:true,ttlock:false,okidoki:false,mode:'starting',term:12};
+const state={objects:4,ap:true,msg:true,ttlock:false,okidoki:false,mode:'starting',term:12};
 const productKeys=['ap','msg',...calc.integrations.map(({key})=>key)];
 const query=new URLSearchParams(location.search);
-state.bundlePromo=query.get('bundlePromo')!=='0';
+state.bundlePromo=query.get('bundlePromo')==='1';
 if(query.has('objects')) state.objects=Number(query.get('objects'));
 for(const key of productKeys) if(query.has(key)) state[key]=query.get(key)==='1';
 if(['starting','full'].includes(query.get('mode')))state.mode=query.get('mode');
