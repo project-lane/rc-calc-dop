@@ -1,9 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id), calc=AddonsCalculator;
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
-const state={objects:4,ap:true,msg:true,ttlock:false,okidoki:false,mode:'starting',term:12};
+const state={objects:4,ap:true,msg:true,bundlePromo:true,ttlock:false,okidoki:false,mode:'starting',term:12};
 const productKeys=['ap','msg',...calc.integrations.map(({key})=>key)];
 const query=new URLSearchParams(location.search);
+state.bundlePromo=query.get('bundlePromo')!=='0';
 if(query.has('objects')) state.objects=Number(query.get('objects'));
 for(const key of productKeys) if(query.has(key)) state[key]=query.get(key)==='1';
 if(['starting','full'].includes(query.get('mode')))state.mode=query.get('mode');
@@ -76,9 +77,19 @@ function proposal(r){
   lines.push('',`Итого к оплате: ${money(r.total)}`,daily,...notes,'',validity,...contacts);
   return lines.join('\n');
 }
+const bundlePromoButtons=document.querySelectorAll('[data-bundle-promo]');
 let currentProposal='';
 function render(){
   $('status').textContent='';
+  for(const button of bundlePromoButtons){
+    button.setAttribute('aria-pressed',String((button.dataset.bundlePromo==='1')===state.bundlePromo));
+  }
+  $('bundleHint').textContent=state.bundlePromo
+    ?'При выборе двух продуктов дневная ставка Автосообщений уменьшается на 30%'
+    :'При выборе двух продуктов действует стандартная ставка Автосообщений';
+  $('bundleTariffHint').textContent=state.bundlePromo
+    ?'При подключении «Автопилота» и «Автосообщений» вместе сумма ежедневного списания за «Автосообщения» будет на 30% ниже тарифа в таблице'
+    :'При совместном подключении «Автопилота» и «Автосообщений» действуют ставки из таблицы';
   $('integrationHint').hidden=state.ap;
   for(const {key} of calc.integrations){
     if(!state.ap)state[key]=false;
@@ -130,6 +141,12 @@ async function copyText(text,message){try{await navigator.clipboard.writeText(te
 $('copy').addEventListener('click',()=>copyText(currentProposal,'Коммерческое предложение скопировано.'));
 $('print').addEventListener('click',()=>window.print());
 $('share').addEventListener('click',()=>{const url=new URL(location.href);url.search='';for(const [key,value]of Object.entries(state))url.searchParams.set(key,typeof value==='boolean'?(value?'1':'0'):value);copyText(url.href,'Ссылка на расчёт скопирована.')});
+for(const button of bundlePromoButtons){
+  button.addEventListener('click',()=>{
+    state.bundlePromo=button.dataset.bundlePromo==='1';
+    render();
+  });
+}
 const baseRates=$('baseRates');
 const baseRatesToggle=$('baseRatesToggle');
 let baseRatesPinned=false;
