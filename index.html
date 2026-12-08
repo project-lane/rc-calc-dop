@@ -4,18 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RC · Калькулятор дополнительных продуктов</title>
 <meta name="description" content="Расчёт стоимости Автопилота и Автосообщений RealtyCalendar и подготовка коммерческого предложения.">
-<link rel="stylesheet" href="style.css?v=2"><script src="calculator.js?v=6" defer></script><script src="app.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=3"><script src="calculator.js?v=6" defer></script><script src="app.js?v=9" defer></script>
 </head>
 <body>
 <header><div class="brand"><span class="logo">RC</span><div><strong>RealtyCalendar</strong><span class="muted">Инструмент отдела продаж</span></div></div><span class="header-tag">Дополнительные продукты</span></header>
 <main>
-<section class="panel" aria-labelledby="bundlePromoTitle">
-  <h2 id="bundlePromoTitle">Тариф Автосообщений</h2>
-  <div class="segmented" role="group" aria-labelledby="bundlePromoTitle">
-    <button type="button" data-bundle-promo="1" aria-pressed="true" aria-label="Пакетный тариф" title="Пакетный">П</button>
-    <button type="button" data-bundle-promo="0" aria-pressed="false" aria-label="Стандартный тариф" title="Стандартный">С</button>
-  </div>
-</section>
+<div class="segmented bundle-promo-toolbar" role="group" aria-label="Тариф Автосообщений">
+  <button type="button" data-bundle-promo="0" aria-pressed="true" aria-label="Стандартный тариф" title="Стандартный">С</button>
+  <button type="button" data-bundle-promo="1" aria-pressed="false" aria-label="Пакетный тариф" title="Пакетный">П</button>
+</div>
 <div class="intro"><span class="eyebrow">КАЛЬКУЛЯТОР СТОИМОСТИ</span><h1>Больше автоматизации<br><span>Меньше рутины</span></h1><p>Рассчитайте Автопилот и Автосообщения<br class="desktop"> и подготовьте предложение для клиента</p></div>
 <div class="layout"><div class="controls">
 <details class="base-rates" id="baseRates">
