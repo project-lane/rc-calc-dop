@@ -16,7 +16,7 @@
   function calculate(p){
     if(!Number.isInteger(p.objects)||p.objects<0||p.objects>100000) throw Error('Укажите целое число объектов от 0 до 100 000.');
     if(!Object.hasOwn(terms,p.term)||!['starting','full'].includes(p.mode)) throw Error('Проверьте срок и способ оплаты.');
-    const tier=tiers.find(t=>p.objects<=t.max), days=terms[p.term], bundle=p.ap&&p.msg;
+    const tier=tiers.find(t=>p.objects<=t.max), days=terms[p.term], bundle=p.ap&&p.msg&&p.bundlePromo!==false;
     const apDaily=p.ap?tier.ap:0, msgDaily=p.msg?tier.msg:0;
     const msgChargedDaily=bundle?Math.round(msgDaily*0.7):msgDaily;
     const apPrice=apDaily*days, msgPrice=msgDaily*days;
