@@ -4,11 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RC · Калькулятор дополнительных продуктов</title>
 <meta name="description" content="Расчёт стоимости Автопилота и Автосообщений RealtyCalendar и подготовка коммерческого предложения.">
-<link rel="stylesheet" href="style.css?v=2"><script src="calculator.js?v=5" defer></script><script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=2"><script src="calculator.js?v=6" defer></script><script src="app.js?v=8" defer></script>
 </head>
 <body>
 <header><div class="brand"><span class="logo">RC</span><div><strong>RealtyCalendar</strong><span class="muted">Инструмент отдела продаж</span></div></div><span class="header-tag">Дополнительные продукты</span></header>
 <main>
+<section class="panel" aria-labelledby="bundlePromoTitle">
+  <h2 id="bundlePromoTitle">Акция на Автосообщения</h2>
+  <div class="segmented" role="group" aria-labelledby="bundlePromoTitle">
+    <button type="button" data-bundle-promo="1" aria-pressed="true">Со скидкой 30%</button>
+    <button type="button" data-bundle-promo="0" aria-pressed="false">Без скидки</button>
+  </div>
+</section>
 <div class="intro"><span class="eyebrow">КАЛЬКУЛЯТОР СТОИМОСТИ</span><h1>Больше автоматизации<br><span>Меньше рутины</span></h1><p>Рассчитайте Автопилот и Автосообщения<br class="desktop"> и подготовьте предложение для клиента</p></div>
 <div class="layout"><div class="controls">
 <details class="base-rates" id="baseRates">
@@ -37,7 +44,7 @@
 <section class="panel"><div class="section-title"><h2>Выберите продукты</h2><button id="both" class="text-button" type="button">Выбрать оба</button></div>
 <label class="product"><input id="ap" type="checkbox" checked><span class="product-body"><span class="product-title"><span class="icon">✦</span><strong>Автопилот</strong></span><span class="product-desc">Страница брони для гостя, панель администратора и приложение для горничных</span><span class="rate" id="apRate"></span></span></label>
 <label class="product"><input id="msg" type="checkbox" checked><span class="product-body"><span class="product-title"><span class="icon">☏</span><strong>Автосообщения</strong><span class="badge" id="bundleBadge">−30% в пакете</span></span><span class="product-desc">Автоматические сообщения гостям в WhatsApp, Telegram и по электронной почте</span><span class="rate" id="msgRate"></span></span></label>
-<p class="hint">При выборе двух продуктов дневная ставка Автосообщений уменьшается на 30%</p></section>
+<p class="hint" id="bundleHint"></p></section>
 <section class="panel" aria-labelledby="ttlockTitle">
   <div class="section-title"><h2 id="ttlockTitle">Умные замки TTLock</h2><span class="badge">Акция</span></div>
   <label class="product"><input id="ttlock" type="checkbox"><span>Добавить TTLock в расчёт</span></label>
@@ -99,7 +106,7 @@
   </div>
 </details>
 <section class="panel"><h2>Способ оплаты</h2><div class="segmented" role="group" aria-label="Способ оплаты"><button type="button" data-mode="starting" aria-pressed="true">Стартовый платёж</button><button type="button" data-mode="full" aria-pressed="false">За весь период</button></div><p id="billingHint" class="hint"></p><div id="termSection" hidden><h3>Срок оплаты</h3><div class="term-buttons" role="group" aria-label="Срок оплаты"><button type="button" data-term="6">6 мес</button><button type="button" data-term="9">9 мес</button><button type="button" data-term="12">12 мес</button><button type="button" data-term="24">24 мес</button></div><p id="daysHint" class="hint"></p></div></section>
-<details class="panel tariffs"><summary>Тарифы и правила расчёта</summary><p>Ставки из <a href="https://realtycalendar-calculator.vercel.app/" target="_blank" rel="noopener">исходного калькулятора</a>, сверены 2 декабря 2026 г.</p><div class="table-scroll"><table><thead><tr><th>Объектов</th><th>Автопилот, ₽/день</th><th>Автосообщения, ₽/день</th></tr></thead><tbody id="ratesTable"></tbody></table></div><p class="hint">При подключении «Автопилота» и «Автосообщений» вместе сумма ежедневного списания за «Автосообщения» будет на 30% ниже тарифа в таблице</p></details>
+<details class="panel tariffs"><summary>Тарифы и правила расчёта</summary><p>Ставки из <a href="https://realtycalendar-calculator.vercel.app/" target="_blank" rel="noopener">исходного калькулятора</a>, сверены 2 декабря 2026 г.</p><div class="table-scroll"><table><thead><tr><th>Объектов</th><th>Автопилот, ₽/день</th><th>Автосообщения, ₽/день</th></tr></thead><tbody id="ratesTable"></tbody></table></div><p class="hint" id="bundleTariffHint"></p></details>
 </div>
 <aside><section class="panel result"><div class="section-title"><h2>Ваш расчёт</h2><span class="badge neutral" id="resultObjects"></span></div><div id="error" class="error" role="alert" hidden></div><div id="resultContent"><p class="muted" id="resultMode"></p><div id="lineItems" class="line-items"></div><div class="total-box"><span id="totalLabel"></span><strong id="total"></strong><span id="totalNote"></span></div><div class="daily-box"><span>Списание с баланса</span><strong id="daily"></strong><span class="muted" id="monthly"></span></div><p class="hint" id="resultHint"></p></div></section>
 <section class="panel proposal"><h2>Коммерческое предложение</h2><div class="signature"><label for="manager">Имя менеджера<input id="manager" placeholder="Как к вам обращаться" maxlength="100" autocomplete="name"></label><label for="contact">Контакт<input id="contact" placeholder="Телефон или Telegram" maxlength="160"></label></div><div class="validity"><label for="validity">Действует, дней</label><input id="validity" type="number" min="1" max="90" value="3"></div><textarea id="proposal" aria-label="Текст коммерческого предложения" readonly rows="13"></textarea><div class="actions"><button type="button" class="primary" id="copy">Копировать КП</button><button type="button" id="print">Печать / PDF</button></div><button id="share" class="text-button share" type="button">Скопировать ссылку на расчёт</button><p class="hint">Имя и контакт сохраняются только в этом браузере. В ссылку на расчёт они не попадают.</p><p id="status" class="status" role="status" aria-live="polite"></p></section></aside></div>
